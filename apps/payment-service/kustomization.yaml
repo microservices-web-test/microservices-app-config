@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: microservices
+resources:
+  - sealed-secrets.yaml   # payment-db-credentials (encrypted)
+  - postgres.yaml
+  - migration-job.yaml
+  - deployment.yaml
+  - service.yaml
+# Flyway SQL -> ConfigMap "payment-migrations" (mounted by the migration Job).
+configMapGenerator:
+  - name: payment-migrations
+    files:
+      # BEGIN migrations (managed by Jenkins)
+      - migrations/V1__init.sql
+      # END migrations
+    options:
+      disableNameSuffixHash: true
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"
+# >>> Jenkins updates ONLY newTag (via sed) after pushing a new image. <<<
+images:
+  - name: nandul2424/microservices-payment-service
+    newTag: latest
+patches:
+  - target:
+      kind: SealedSecret
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          argocd.argoproj.io/sync-wave: "-1"
+          # lets the controller adopt the Secret that already exists in the cluster
+          sealedsecrets.bitnami.com/managed: "true"
