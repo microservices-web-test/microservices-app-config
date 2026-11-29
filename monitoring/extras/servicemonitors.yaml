@@ -16,23 +16,23 @@ spec:
       path: /metrics
       interval: 15s
 ---
-# Disabled until payment-service is moved into this repo (re-enable then).
-# apiVersion: monitoring.coreos.com/v1
-# kind: ServiceMonitor
-# metadata:
-#   name: payment-service
-#   namespace: monitoring
-#   labels: { release: kps }
-# spec:
-#   namespaceSelector:
-#     matchNames: [microservices]
-#   selector:
-#     matchLabels:
-#       app: payment-service
-#   endpoints:
-#     - port: http
-#       path: /metrics
-#       interval: 15s
+# Payment service: app exposes GET /metrics
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: payment-service
+  namespace: monitoring
+  labels: { release: kps }
+spec:
+  namespaceSelector:
+    matchNames: [microservices]
+  selector:
+    matchLabels:
+      app: payment-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
 ---
 # Frontend: nginx-exporter sidecar container port "metrics" (9113) -> PodMonitor,
 # so the metrics port is not exposed via the public NodePort Service.
