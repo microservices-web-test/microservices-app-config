@@ -15,7 +15,7 @@ spec:
         releaseName: kps
         valueFiles:
           - $values/monitoring/kube-prometheus-stack/values.yaml
-    - repoURL: git@github.com:microservices-web-test/microservices-app-config.git
+    - repoURL: https://github.com/microservices-web-test/microservices-app-config.git
       targetRevision: main
       ref: values
   destination:

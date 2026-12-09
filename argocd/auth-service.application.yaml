@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:microservices-web-test/microservices-app-config.git
+    repoURL: https://github.com/microservices-web-test/microservices-app-config.git
     targetRevision: main
     path: apps/auth-service        # only this folder is watched/rendered
   destination:
