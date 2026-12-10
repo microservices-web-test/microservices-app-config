@@ -21,7 +21,7 @@ configMapGenerator:
 # >>> Jenkins updates ONLY newTag (via sed) after pushing a new image. <<<
 images:
   - name: nandul2424/microservices-auth-service
-    newTag: 1-f242346
+    newTag: 2-4e961d5
 patches:
   - target:
       kind: SealedSecret
