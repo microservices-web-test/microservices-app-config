@@ -28,8 +28,13 @@ spec:
             - "-baselineOnMigrate=true"
             - "migrate"
           env:
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: payment-db-credentials
+                  key: POSTGRES_DB
             - name: FLYWAY_URL
-              value: jdbc:postgresql://payment-db:5432/paymentdb
+              value: jdbc:postgresql://payment-db:5432/$(DB_NAME)
             - name: FLYWAY_USER
               valueFrom:
                 secretKeyRef:
