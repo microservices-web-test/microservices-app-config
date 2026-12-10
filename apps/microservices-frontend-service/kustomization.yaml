@@ -7,4 +7,4 @@ resources:
 # >>> Jenkins updates ONLY newTag (via sed) after pushing a new image. <<<
 images:
   - name: nandul2424/microservices-frontend-service
-    newTag: 10-57513f1
+    newTag: 1-57513f1
