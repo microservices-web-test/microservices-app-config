@@ -3,7 +3,6 @@ kind: Kustomization
 namespace: microservices
 resources:
   - auth-db-sealed-secret-for-aws.yaml
-  - dockerhub-creds-sealed-secret.yaml
   - postgres.yaml
   - migration-job.yaml
   - deployment.yaml
