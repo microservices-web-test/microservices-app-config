@@ -26,8 +26,6 @@ spec:
         app.kubernetes.io/name: auth-service
         app.kubernetes.io/part-of: microservices-demo
     spec:
-      imagePullSecrets:
-        - name: dockerhub-creds
       containers:
         - name: auth-service
           image: nandul2424/microservices-auth-service:v1

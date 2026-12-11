@@ -24,8 +24,6 @@ spec:
         app.kubernetes.io/name: frontend
         app.kubernetes.io/part-of: microservices-demo
     spec:
-      imagePullSecrets:
-        - name: dockerhub-creds
       containers:
         - name: frontend
           image: nandul2424/microservices-frontend-service:latest
